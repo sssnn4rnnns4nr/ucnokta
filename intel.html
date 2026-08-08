@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bir Sorum Var</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffb6e6, #dca8ff);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .kutu {
+            width: 430px;
+            max-width: 90%;
+            padding: 35px 25px;
+            background: #181818;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        h1 {
+            color: #ff4fa3;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #eeeeee;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .butonlar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        button {
+            border: none;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #evet {
+            background: #24e600;
+        }
+
+        #evet:hover {
+            transform: scale(1.1);
+        }
+
+        #hayir {
+            background: #ff4f9a;
+            position: relative;
+        }
+
+        .kalp {
+            position: fixed;
+            font-size: 30px;
+            animation: yukari 2s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes yukari {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-500px) rotate(30deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        #sonuc {
+            display: none;
+            color: #ff77bb;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="kutu">
+
+        <h1 id="baslik">abi lol gelcenmi</h1>
+
+        <p id="mesaj">
+            abi lutfn gl...
+        </p>
+
+        <div class="butonlar">
+            <button id="evet">Evet</button>
+            <button id="hayir">Hayır</button>
+        </div>
+
+        <div id="sonuc">
+            YEEEY! ❤️
+        </div>
+
+    </div>
+
+    <script>
+
+        // =========================
+        // BURADAKİ YAZILARI DEĞİŞTİREBİLİRSİN
+        // =========================
+
+        const baslik = "abi lol gelcenmi";
+
+        const mesaj =
+            "abi lutfn gl...";
+
+        const evetYazisi = "Evet";
+
+        const hayirYazisi = "Hayır";
+
+        const kabulMesaji = "WUUHHHUUUU❤️";
+
+
+        // =========================
+        // KODUN GERİ KALANINA DOKUNMA
+        // =========================
+
+        document.getElementById("baslik").textContent = baslik;
+        document.getElementById("mesaj").textContent = mesaj;
+        document.getElementById("evet").textContent = evetYazisi;
+        document.getElementById("hayir").textContent = hayirYazisi;
+        document.getElementById("sonuc").textContent = kabulMesaji;
+
+
+        const hayir = document.getElementById("hayir");
+        const evet = document.getElementById("evet");
+        const sonuc = document.getElementById("sonuc");
+
+
+        // HAYIR BUTONU KAÇIYOR
+
+        function kac() {
+
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 80);
+
+            hayir.style.position = "fixed";
+            hayir.style.left = x + "px";
+            hayir.style.top = y + "px";
+        }
+
+        hayir.addEventListener("mouseenter", kac);
+
+
+        // EVET'E BASINCA KALPLER ÇIKIYOR
+
+        evet.addEventListener("click", function() {
+
+            sonuc.style.display = "block";
+
+            for (let i = 0; i < 30; i++) {
+
+                const kalp = document.createElement("div");
+
+                kalp.className = "kalp";
+                kalp.textContent = ["❤️", "💖", "💕", "💗"][Math.floor(Math.random() * 4)];
+
+                kalp.style.left = Math.random() * 100 + "vw";
+                kalp.style.top = (70 + Math.random() * 20) + "vh";
+
+                document.body.appendChild(kalp);
+
+                setTimeout(() => {
+                    kalp.remove();
+                }, 2000);
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
